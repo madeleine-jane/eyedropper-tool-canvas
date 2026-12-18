@@ -3,34 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Eyedropper watercolor — v2026-12-17_1024</title>
+<title>Eyedropper watercolor — v2026-12-17_1951</title>
 <!--
-  BRUSH OPTIONS (v2026-12-17_1024): the ◐ panel has a Brush section:
-    Reset brush (top) puts the four brush settings back to their defaults.
-    Brush type: Wash (soft wet-on-wet blooms that bleed), Detail (tighter,
-      crisper marks, little bleed), Dry brush (rough, grainy, no bleed),
-      Splatter (scattered droplets around the stroke).
-    Brush size, Opacity (whole-mark opacity), Color circle size.
-    These four are remembered by the browser; everything else is fixed.
+  BRUSH LIST (v2026-12-17_1951): the brush types are a list styled after
+    Procreate's brush library: each row is the brush name over a sample
+    stroke drawn with that brush; the chosen row is blue with a white stroke.
+    Brushes: Watercolor (the original wet-on-wet blooms that bleed), Solid
+    (round, even, opaque line), Wedge (45° chisel tip, see-through like a
+    highlighter), Splatter (small watercolor droplets scattered around the
+    stroke; back from the earlier version).
+    Solid and Wedge don't bleed; each stroke is one layer, so it
+    doesn't darken where it crosses itself, but strokes build up on each other.
+    Replaces Wash / Detail / Dry brush / Splatter; a saved choice of one of
+    those falls back to Watercolor.
 
-  DISPLAY VERSION (v2026-12-17_1024) for showing to people.
-    Made from watercolor-sketch_2026-12-07_2359. All the painting settings are
-    fixed at the defaults hardcoded in this file; slider positions saved in the
-    browser by the tuning sketch are ignored. To change the look, tune in the
-    tuning sketch, then copy its defaults into this file.
+  BRUSH OPTIONS (v2026-12-17_1951): the ◐ panel has a Brush section:
+    Reset brush (top) puts the brush settings back to their defaults.
+    Brush type (see BRUSH LIST above).
+    Brush size (5-350 px), Opacity (whole-mark opacity).
+    These, and Color circle size (in Advanced settings), are remembered by the browser.
+
+  SPEED-UPS (v2026-12-17_1951), for slower laptops; the look is unchanged:
+    - The view (painting + wet paint) is rebuilt only around the wet paint,
+      not copied whole every frame (full copy only after drift, bleed, clear
+      or resize). Solid / Wedge strokes draw only the area they've covered.
+    - Marbling drift runs 15 times a second instead of 30.
+    - A finished blot marks the wet map with one draw instead of four.
+    - Advanced settings > Frame rate: 60 or 30 fps (remembered).
+    The biggest saving on a slow computer is still Sharpness 1.5× or 1×.
+
+  ADVANCED SETTINGS (v2026-12-17_1951): at the bottom of the ◐ panel, a
+    closed-by-default "Advanced settings" dropdown holds all the tuning
+    controls again: Freeze color (works without the sensor too, for testing:
+    then it only shows the lock), Display (Color circle size), Board settings
+    (enabled once the sensor is connected),
+    Color adjustments, Watercolor blot, Bleed, Touch tool, Water surface,
+    Mixing, Canvas (Clear, Save PNG, Copy settings, Reset sliders), Sharpness.
+    They are remembered by this browser (ADV_KEY); Reset sliders puts the
+    sliders back to the defaults hardcoded in this file. Settings saved by the
+    old tuning sketch (wc-sketch-settings-v2) are still ignored.
+
+  DISPLAY VERSION (v2026-12-17_1951) for showing to people.
+    Made from watercolor-sketch_2026-12-07_2359. The defaults hardcoded in
+    this file are the look shown to people.
     On screen: the color circle, a Clear canvas button
-    (top right), and the ◐ button, which shows a small panel with Connect
-    sensor, White balance / Clear white, and a Blot size slider (the one setting kept, remembered by this
-    browser). The panel starts hidden; after the first Connect the sensor
-    reconnects by itself, so it can usually stay hidden.
+    (top right), and the ◐ button, which shows the panel: brushes, Connect
+    sensor, Full screen, White balance / Clear white, and the
+    Advanced settings dropdown. The panel starts hidden; after the first
+    Connect the sensor reconnects by itself, so it can usually stay hidden.
     Full screen: the button in the panel, or the F key.
-    The circle says COLOR CAPTURED when the color is frozen.
+    A big white lock sits over the circle when the color is frozen.
 
   Wet-on-wet watercolor painter (p5.js), laptop + touchscreen version
-  Version: 2026-12-17_1024
+  Version: 2026-12-17_1951
   Open in Chrome or Edge. Loads p5 from the internet (CDN) each time.
   Wet-on-wet watercolor painter (p5.js)
-  Version: 2026-12-17_1024
+  Version: 2026-12-17_1951
 
   Shapes follow Tyler Hobbs' watercolor method:
     base polygon -> recursive midpoint deformation (Gaussian, per-edge variance)
@@ -41,7 +69,7 @@
   Active blots emit layers in the same frames, so overlapping colors interleave
   the way Hobbs describes for color mixing.
 
-  Water surface (v2026-12-17_1024):
+  Water surface (v2026-12-17_1951):
     Undulation is display-only: the paint is shown through a moving
     sine-wave surface (WebGL shader), so it wobbles but stays put.
     Marbling drift actually moves the paint along a slow swirling,
@@ -52,7 +80,7 @@
   Color pickup now strips out the white paper showing through thin paint
   before mixing, so dragging through your own strokes no longer goes gray.
 
-  Color sensor (v2026-12-17_1024):
+  Color sensor (v2026-12-17_1951):
     The paint color comes from an AS7341 on a QT Py ESP32-S3 running
     as7341_rgb.ino, plugged into this computer and read with Web Serial
     (Chrome or Edge). The board sends "RGB r g b" lines already fully
@@ -63,14 +91,14 @@
     Only one program can hold the port: close the color viewer, Arduino
     Serial Monitor, and any other tab using it, and disconnect to upload.
 
-  Freeze (v2026-12-17_1024): a button on the board's A0 (or Freeze color in the panel)
-    holds the current color; the circle shows FROZEN.
+  Freeze (v2026-12-17_1951): a button on the board's A0 (or Freeze color in the panel)
+    holds the current color; a lock shows on the circle.
 
-  Touch tool (v2026-12-17_1024): pads of a multi-pad object (3, in a triangle) that land
+  Touch tool (v2026-12-17_1951): pads of a multi-pad object (3, in a triangle) that land
     close together within a short window act as one brush, painting at their
     middle. Settings under Touch tool; Pads per tool = 1 for finger painting.
 
-  Sensor controls (v2026-12-17_1024), carried over from color_viewer_as7341:
+  Sensor controls (v2026-12-17_1951), carried over from color_viewer_as7341:
     White balance / Clear white and the Board settings sliders send commands
     to the board (w, c, E, L, G, A, X, S, T, P). They last until the board
     restarts; "Copy settings for sketch" prints lines to hardcode in the .ino.
@@ -79,14 +107,14 @@
     becomes paint. They are saved with the other sliders.
     The viewer's W / C keys are not carried over: C already clears the canvas.
 
-  True color (v2026-12-17_1024): layers no longer get fainter toward the
+  True color (v2026-12-17_1951): layers no longer get fainter toward the
   edge; a share of edge layers is skipped instead. Very faint layers were
   rounding the paint darker than the chosen color as it built up.
 
-  Exact color (v2026-12-17_1024): layers build each blot's shape in its own
+  Exact color (v2026-12-17_1951): layers build each blot's shape in its own
   mask; the exact color is applied once, so rounding can't shift the hue.
 
-  Bleed (v2026-12-17_1024): once a blot settles, its paint keeps seeping
+  Bleed (v2026-12-17_1951): once a blot settles, its paint keeps seeping
   outward for Bleed time seconds into a lighter halo up to Bleed distance
   px wide, so neighboring colors slowly run into each other. A "wet" map
   records where fresh paint is; it dries out linearly, and only wet paint
@@ -94,7 +122,7 @@
   can bleed into it. The strokes themselves keep their color: the bleed only
   ever adds pigment.
 
-  Stroke width (v2026-12-17_1024): a stroke starts thin and widens the longer it's
+  Stroke width (v2026-12-17_1951): a stroke starts thin and widens the longer it's
   pressed. It starts at Stroke start width × Blot size and reaches the full
   Blot size after Width ramp time. Start width 1 (or ramp 0) = even strokes.
 
@@ -102,7 +130,7 @@
 -->
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <style>
-/* Wet-on-wet watercolor — Version: 2026-12-17_1024 */
+/* Wet-on-wet watercolor — Version: 2026-12-17_1951 */
   :root { --panel-w: 340px; }
   html, body { margin: 0; padding: 0; overflow: hidden; background: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -131,11 +159,12 @@
     box-shadow: 0 2px 14px #0003; background: #e3ef87; }
   #colorDot.stale { opacity: 0.45; }
   #colorDot { pointer-events: none; }  /* the tool can paint over the circle */
-  /* freeze mode: dark ring and a label on the circle */
+  /* freeze mode: dark ring and a big white lock over the circle */
   #colorDot.frozen { border-color: #222; }
-  #colorDot.frozen::after { content: 'COLOR CAPTURED'; position: absolute; left: 0; right: 0; bottom: 18%;
-    text-align: center; font: 600 var(--dotfont, 15px)/1 -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em;
-    color: #fff; text-shadow: 0 0 4px #000a, 0 0 1px #000; }
+  #colorDot.frozen::after { content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='10.5' width='15' height='11' rx='2.5' fill='white'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='15.4' r='1.6' fill='%23222'/%3E%3Crect x='11.1' y='15.6' width='1.8' height='3.2' rx='.9' fill='%23222'/%3E%3C/svg%3E")
+      center / 48% no-repeat;
+    filter: drop-shadow(0 1px 4px #0008); }
   #colorDot { transition: left .25s ease; }
   body.panel-open #colorDot { left: calc(var(--panel-w) + 24px); }
   #sensorStatus { font-size: 14px; color: #555; margin-top: 10px; line-height: 1.35; }
@@ -167,17 +196,29 @@
   #exportBox { width: 100%; height: 120px; margin-top: 8px; font-size: 11px; display: none; box-sizing: border-box; }
   .ver { font-size: 11px; color: #aaa; margin-top: 18px; }
 
-  /* Display version: the panel only shows the sensor connection.
-     The other controls stay in the page (the code uses them) but hidden. */
+  /* Display version: the panel shows only the .keep parts; the rest is inside Advanced settings.
+     Anything else placed directly in the panel is hidden. */
   :root { --panel-w: 300px; }
   #panel > * { display: none !important; }
   #panel > .keep { display: block !important; }
   #panel > .keep.row { display: flex !important; }
-  #panel > .keep.brushGrid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-  .brushGrid button.b { min-width: 0; }
+  /* Brush list, styled after Procreate's brush library: each row is the
+     brush name over a sample stroke; the chosen row is blue with a white stroke. */
+  #brushTypes { margin: 0 -8px 14px; }
+  .brushRow { display: block; width: 100%; border: 0; background: transparent; text-align: left;
+    padding: 8px 10px 2px; margin: 0 0 4px; border-radius: 14px; cursor: pointer; color: #222;
+    font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .brushRow:active { background: #0000000d; }
+  .brushRow.on { background: #4a88f0; color: #fff; }
+  .brushRow canvas { display: block; width: 100%; height: 60px; pointer-events: none; }
   #panel > .keep.first { margin-top: 0; }
-  /* from the board controls, only the white reference is shown */
-  #boardSection > *:not(.kw) { display: none !important; }
+  /* Advanced settings dropdown: a header row with a chevron that opens the rest */
+  #advanced { margin-top: 22px; border-top: 1px solid #0001; padding-top: 6px; }
+  #advanced > summary { list-style: none; cursor: pointer; display: flex; align-items: center;
+    justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 600; color: #333; }
+  #advanced > summary::-webkit-details-marker { display: none; }
+  #advanced > summary::after { content: '›'; font-size: 24px; color: #888; transition: transform .2s ease; }
+  #advanced[open] > summary::after { transform: rotate(90deg); }
   #clearFloat { position: fixed; top: 16px; right: 16px; z-index: 20; min-height: 56px; padding: 0 24px;
     border-radius: 28px; border: 1px solid #0002; background: #fffe; font-size: 18px; color: #333;
     cursor: pointer; box-shadow: 0 2px 10px #0002; }
@@ -194,7 +235,7 @@
     <button class="b" id="resetBrush">Reset brush</button>
   </div>
   <h2 class="keep">Brush</h2>
-  <div id="brushTypes" class="keep brushGrid"></div>
+  <div id="brushTypes" class="keep"></div>
   <div id="brushBox" class="keep"></div>
 
   <h2 class="keep">Color sensor</h2>
@@ -209,78 +250,98 @@
   <div id="sensorMsg" class="keep"></div>
 
   <div id="boardSection" class="section disabled keep">
-    <div class="row" style="margin-top:10px">
-      <button class="b" id="freezeBtn">Freeze color</button>
-    </div>
-    <div class="hint" style="margin-top:6px">Same as the button on the sensor: holds the current color until pressed again.</div>
-
-    <h2 class="kw">White reference</h2>
-    <div class="hint kw">Hold white paper at your normal sensing distance, then press White balance. Saved on the board; Clear white goes back to the white hardcoded in the sketch.</div>
-    <div class="row kw">
+    <h2>White reference</h2>
+    <div class="hint">Hold white paper at your normal sensing distance, then press White balance. Saved on the board; Clear white goes back to the white hardcoded in the sketch.</div>
+    <div class="row">
       <button class="b" id="whiteBtn">White balance</button>
       <button class="b" id="clearWhiteBtn">Clear white</button>
     </div>
+    <div class="warn" id="whiteWarn"></div>
+  </div>
+
+  <!-- Advanced settings: everything else, folded away. Remembered by this
+       browser (see ADV_KEY); Reset sliders puts the sliders back. -->
+  <details id="advanced" class="keep">
+    <summary>Advanced settings</summary>
+    <div class="hint">Remembered by this browser. Reset sliders (under Canvas) puts the sliders back to the built-in defaults.</div>
+
+    <h2>Freeze</h2>
+    <div class="row">
+      <button class="b" id="freezeBtn">Freeze color</button>
+    </div>
+    <div class="hint" style="margin-top:6px">Same as the button on the sensor: holds the current color until pressed again. Works without the sensor too, for testing: it then only shows the lock.</div>
+
+    <h2>Display</h2>
+    <div id="displaySliders"></div>
 
     <h2>Board settings</h2>
-    <div class="hint">Sent to the board. They last until it restarts; use Copy settings for sketch to hardcode them.</div>
-    <label class="check"><input type="checkbox" id="ledOn" checked> Light on</label>
-    <div id="boardSliders"></div>
-    <div class="warn kw" id="whiteWarn"></div>
+    <div id="boardAdv" class="section disabled">
+      <div class="hint">Sent to the board. They last until it restarts; use Copy settings for sketch to hardcode them.</div>
+      <label class="check"><input type="checkbox" id="ledOn" checked> Light on</label>
+      <div id="boardSliders"></div>
+      <div class="row">
+        <button class="b" id="hcBtn">Copy settings for sketch</button>
+      </div>
+      <div id="hcBox">
+        <div class="hint" style="margin-top:8px">Paste these over the matching lines at the top of the sketch:</div>
+        <textarea id="hcText" readonly></textarea>
+        <div class="row" style="margin-top:6px"><button class="b" id="hcCopy">Copy</button></div>
+      </div>
+    </div>
+
+    <h2>Color adjustments</h2>
+    <div class="hint">Applied on this page to the sensor color before it becomes paint. Not sent to the board.</div>
+    <div id="adjSliders"></div>
+    <div class="row"><button class="b" id="resetAdj">Reset adjustments</button></div>
+
+    <h2>Watercolor blot</h2>
+    <div class="hint">How the Watercolor brush paints. (Brush size is at the top.)</div>
+    <div id="sliders"></div>
+
+    <h2>Bleed</h2>
+    <div class="hint">Fresh strokes slowly seep outward into a lighter halo, so colors next to each other run together. Strength 0 turns it off.</div>
+    <div id="bleedSliders"></div>
+
+    <h2>Touch tool</h2>
+    <div class="hint">Touches that land close together within the time window count as one tool, and the paint goes at their middle. Set Pads per tool to 1 for plain finger painting.</div>
+    <div id="toolSliders"></div>
+    <label class="check"><input type="checkbox" id="showPads"> Show touch points</label>
+
+    <h2>Water surface</h2>
+    <div id="surface"></div>
+
+    <h2>Mixing</h2>
     <div class="row">
-      <button class="b" id="hcBtn">Copy settings for sketch</button>
+      <button class="b" id="blendMul">Multiply</button>
+      <button class="b" id="blendNorm">Normal</button>
     </div>
-    <div id="hcBox">
-      <div class="hint" style="margin-top:8px">Paste these over the matching lines at the top of the sketch:</div>
-      <textarea id="hcText" readonly></textarea>
-      <div class="row" style="margin-top:6px"><button class="b" id="hcCopy">Copy</button></div>
+
+    <h2>Canvas</h2>
+    <div class="row">
+      <button class="b" id="clearBtn">Clear</button>
+      <button class="b" id="saveBtn">Save PNG</button>
     </div>
-  </div>
+    <div class="row" style="margin-top:8px">
+      <button class="b" id="copyBtn">Copy settings</button>
+      <button class="b" id="resetBtn">Reset sliders</button>
+    </div>
+    <textarea id="exportBox" readonly></textarea>
 
-  <h2>Color adjustments</h2>
-  <div class="hint">Applied on this page to the sensor color before it becomes paint. Not sent to the board.</div>
-  <div id="adjSliders"></div>
-  <div class="row"><button class="b" id="resetAdj">Reset adjustments</button></div>
-
-  <h2>Blot</h2>
-  <div id="sliders"></div>
-
-  <h2>Bleed</h2>
-  <div class="hint">Fresh strokes slowly seep outward into a lighter halo, so colors next to each other run together. Strength 0 turns it off.</div>
-  <div id="bleedSliders"></div>
-
-  <h2>Touch tool</h2>
-  <div class="hint">Touches that land close together within the time window count as one tool, and the paint goes at their middle. Set Pads per tool to 1 for plain finger painting.</div>
-  <div id="toolSliders"></div>
-  <label class="check"><input type="checkbox" id="showPads"> Show touch points</label>
-
-  <h2>Water surface</h2>
-  <div id="surface"></div>
-
-  <h2>Mixing</h2>
-  <div class="row">
-    <button class="b" id="blendMul">Multiply</button>
-    <button class="b" id="blendNorm">Normal</button>
-  </div>
-
-  <h2>Canvas</h2>
-  <div class="row">
-    <button class="b" id="clearBtn">Clear</button>
-    <button class="b" id="saveBtn">Save PNG</button>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <button class="b" id="copyBtn">Copy settings</button>
-    <button class="b" id="resetBtn">Reset sliders</button>
-  </div>
-  <textarea id="exportBox" readonly></textarea>
-
-  <h2>Sharpness</h2>
-  <div class="hint">Lower it if painting stutters. Reloads the page (the painting is cleared).</div>
-  <div class="row">
-    <button class="b" id="pd1">1×</button>
-    <button class="b" id="pd15">1.5×</button>
-    <button class="b" id="pd2">2×</button>
-  </div>
-  <div class="ver">v2026-12-17_1024</div>
+    <h2>Sharpness</h2>
+    <div class="hint">Lower it if painting stutters. Reloads the page (the painting is cleared).</div>
+    <div class="row">
+      <button class="b" id="pd1">1×</button>
+      <button class="b" id="pd15">1.5×</button>
+      <button class="b" id="pd2">2×</button>
+    </div>
+    <h2>Frame rate</h2>
+    <div class="hint">30 fps about halves the work per second, for slower computers. Animation is a little less smooth.</div>
+    <div class="row">
+      <button class="b" id="fps60">60 fps</button>
+      <button class="b" id="fps30">30 fps</button>
+    </div>
+  </details>
+  <div class="ver keep">v2026-12-17_1951</div>
 </div>
 
 <script>
@@ -289,7 +350,7 @@
 // ---------------------------------------------------------------------------
 const SLIDERS = [
   // key,        label,              min,  max,  step,  default, format
-  ['size',      'Blot size (px)',     20,   600,  1,     45,   v => v.toFixed(0)],
+  ['size',      'Blot size (px)',     5,    350,  1,     45,   v => v.toFixed(0)],
   ['spread',    'Spread (growth ×)',  0,    3,    0.05,  1.5, v => v.toFixed(2)],
   ['dissolve',  'Dissolve time (s)',  0.3,  15,   0.1,   0.3,  v => v.toFixed(1)],
   ['opacity',   'Layer opacity (%)',  0.5,  15,   0.1,   8.9,  v => v.toFixed(1)],
@@ -339,7 +400,7 @@ const BLEED_SLIDERS = [
 ];
 const ALL_SLIDERS = [...SLIDERS, ...BLEED_SLIDERS, ...SURFACE_SLIDERS, ...ADJ_SLIDERS, ...TOOL_SLIDERS];
 const DEFAULTS = Object.fromEntries(ALL_SLIDERS.map(s => [s[0], s[5]]));
-const S = { ...DEFAULTS, blend: 'normal', color: '#e3ef87', pd: 2 };
+const S = { ...DEFAULTS, blend: 'normal', color: '#e3ef87', pd: 2, fps: 60 };
 
 const STORE_KEY = 'wc-sketch-settings-v2';
 // Display version: always use the defaults above, never settings saved by the
@@ -348,20 +409,48 @@ const STORE_KEY = 'wc-sketch-settings-v2';
 //
 // Brush types. Each one overrides some of the engine settings above for the
 // marks it makes (wet: how wet its paint starts, 0 = never bleeds).
+//   kind 'blot': the watercolor engine (Blot class).
+//   kind 'mark': a stroke made of stamps (see STAMPS). The stamps go into the
+//     stroke's own layer at full strength, and the layer is laid on the
+//     painting once at `alpha` × Opacity, so a stroke doesn't darken where it
+//     crosses itself but separate strokes build up. Marks don't bleed.
+//   pv: size of the sample stroke in the brush list (px).
 const BRUSHES = {
-  wash:     { label: 'Wash',      p: { wet: 1 } },
-  detail:   { label: 'Detail',    p: { wet: 0.3, spread: 0.2, rough: 0.35, fade: 0.5, texture: 0.08,
-                                     opacity: 14, layers: 14, drift: 0.05, spacing: 0.25,
-                                     widthStart: 0.5, grow: 0 } },
-  dry:      { label: 'Dry brush', p: { wet: 0, spread: 0.2, rough: 0.95, detail: 4, texture: 1,
-                                     opacity: 10, layers: 10, fade: 0.2, drift: 0.05, spacing: 0.35,
-                                     pickup: 0.2, widthStart: 0.6, grow: 0 } },
-  splatter: { label: 'Splatter',  p: { wet: 0.6, spread: 0.6, rough: 0.5, texture: 0.2, opacity: 13,
-                                     spacing: 1.0, drift: 0.1, widthStart: 1, grow: 0 } },
+  wash:    { label: 'Watercolor', kind: 'blot', p: { wet: 1 } },
+  solid:   { label: 'Solid',      kind: 'mark', alpha: 1,    pv: 16,
+             p: { spacing: 0.08, widthStart: 1, grow: 0 } },
+  wedge:   { label: 'Wedge',      kind: 'mark', alpha: 0.35, pv: 24,
+             p: { spacing: 0.06, widthStart: 1, grow: 0 } },
+  splatter:{ label: 'Splatter',   kind: 'blot', p: { wet: 0.6, spread: 0.6, rough: 0.5, texture: 0.2,
+             opacity: 13, spacing: 1.0, drift: 0.1, widthStart: 1, grow: 0 } },
+};
+
+// Stamp shapes for 'mark' brushes. ctx uses CSS-pixel coordinates; s = brush size.
+const STAMPS = {
+  // round tip: stamps close together read as one smooth, even-width line
+  solid(ctx, x, y, s, col) {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(x, y, s * 0.6, 0, Math.PI * 2); ctx.fill();
+  },
+  // chisel tip held at 45°, like a highlighter: wide one way, thin the other
+  wedge(ctx, x, y, s, col) {
+    const L = s * 1.3, T = Math.max(4.5, L * 0.14);
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(-Math.PI / 4);
+    ctx.fillStyle = col;
+    ctx.beginPath();   // wedge profile: full width at one end, narrower at the other
+    ctx.moveTo(-L / 2, -T / 2); ctx.lineTo(L / 2, -T * 0.3);
+    ctx.lineTo(L / 2, T * 0.3); ctx.lineTo(-L / 2, T / 2);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  },
 };
 const BRUSH_DEFAULTS = { brush: 'wash', size: S.size, brushOpacity: 100, dotSize: 240 };
 const BRUSH_SLIDERS = [
   ['brushOpacity', 'Opacity (%)',          5,   100, 1,  100, v => v.toFixed(0)],
+];
+// in Advanced settings > Display (saved with the brush settings, under BRUSH_KEY)
+const DISPLAY_SLIDERS = [
   ['dotSize',      'Color circle size (px)', 120, 480, 10, 240, v => v.toFixed(0)],
 ];
 Object.assign(S, BRUSH_DEFAULTS);
@@ -369,14 +458,30 @@ const BRUSH_KEY = 'wc-display-brush';
 try {
   const saved = JSON.parse(localStorage.getItem(BRUSH_KEY) || '{}');
   if (BRUSHES[saved.brush]) S.brush = saved.brush;
-  if (saved.size >= 20 && saved.size <= 600) S.size = saved.size;
+  if (saved.size >= 5 && saved.size <= 350) S.size = saved.size;
   if (saved.brushOpacity >= 5 && saved.brushOpacity <= 100) S.brushOpacity = saved.brushOpacity;
   if (saved.dotSize >= 120 && saved.dotSize <= 480) S.dotSize = saved.dotSize;
+} catch (e) {}
+// Advanced settings (the sliders, Mixing, Show touch points, Sharpness) are
+// remembered too, under their own key. Values outside a slider's range are ignored.
+const ADV_KEY = 'wc-display-advanced';
+try {
+  const saved = JSON.parse(localStorage.getItem(ADV_KEY) || '{}');
+  for (const [key, , min, max] of ALL_SLIDERS) {
+    if (key !== 'size' && typeof saved[key] === 'number' && saved[key] >= min && saved[key] <= max) S[key] = saved[key];
+  }
+  if (saved.blend === 'multiply' || saved.blend === 'normal') S.blend = saved.blend;
+  if ([1, 1.5, 2].includes(saved.pd)) S.pd = saved.pd;
+  if ([30, 60].includes(saved.fps)) S.fps = saved.fps;
+  S.showPads = !!saved.showPads;
 } catch (e) {}
 function persist() {
   try {
     localStorage.setItem(BRUSH_KEY, JSON.stringify(
       { brush: S.brush, size: S.size, brushOpacity: S.brushOpacity, dotSize: S.dotSize }));
+    const adv = { blend: S.blend, pd: S.pd, fps: S.fps, showPads: !!S.showPads };
+    for (const [key] of ALL_SLIDERS) if (key !== 'size') adv[key] = S[key];
+    localStorage.setItem(ADV_KEY, JSON.stringify(adv));
   } catch (e) {}
   applyDot();
 }
@@ -392,7 +497,7 @@ const MAX_ACTIVE = 90;     // safety cap on simultaneous wet blots
 const HOLD_Q = 0.35;       // while held, the blot sits at this point of its bloom
 const HOLD_RATE = 0.6;     // layer rate while held, relative to the normal bloom rate
 const HOLD_ALPHA = 0.6;    // opacity of layers laid down while held
-const FLOW_HZ = 30;        // how often the marbling drift is applied to the paint
+const FLOW_HZ = 15;        // how often the marbling drift is applied to the paint (each step moves < 1 px at the default speed)
 const BLEED_HZ = 8;        // how often the bleed step runs
 const BLEED_SAMPLES = 24;  // nearby spots each pixel looks at per bleed step
 
@@ -722,13 +827,16 @@ class Blot {
   commit() {
     if (this.committed) return;
     this.committed = true;
+    if (this.mask) paintChanged([this.ox, this.oy, this.ox + this.side, this.oy + this.side]);
     this.drawOnto(paint.drawingContext);
     this.stampWet();
     this.free();
   }
 
   // Mark this blot's paint as fresh (fully wet) in the wet map, so it bleeds.
-  // The shape is drawn 4 times so its faint edges count as wet too.
+  // The shape counts 4× (capped at fully wet) so its faint edges count as wet
+  // too. The 4× is built on the blot's own small canvas (doubled twice with
+  // 'lighter'), so the big wet map gets one draw instead of four.
   stampWet() {
     if (!this.mask || !wet || !(this.p.wet > 0)) return;   // dry brush: never bleeds
     const t = this.tctx;
@@ -738,11 +846,15 @@ class Blot {
     t.fillStyle = '#fff';
     t.fillRect(0, 0, this.tint.width, this.tint.height);
     this.tintCol = '';
+    const a = Math.min(1, this.p.wet);
+    if (a < 1) { t.globalCompositeOperation = 'copy'; t.globalAlpha = a; t.drawImage(this.tint, 0, 0); t.globalAlpha = 1; }
+    t.globalCompositeOperation = 'lighter';
+    t.drawImage(this.tint, 0, 0);   // ×2
+    t.drawImage(this.tint, 0, 0);   // ×4
     const ctx = wet.drawingContext;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = Math.min(1, this.p.wet);
-    for (let i = 0; i < 4; i++) ctx.drawImage(this.tint, this.ox, this.oy, this.side, this.side);
+    ctx.drawImage(this.tint, this.ox, this.oy, this.side, this.side);
     ctx.restore();
     wetUntil = Math.max(wetUntil, millis() + S.bleedTime * 1000 + 1000);
   }
@@ -851,12 +963,91 @@ class Blot {
 }
 
 // ---------------------------------------------------------------------------
+// Mark: one stroke of a 'mark' brush (Solid, Wedge). Stamps are drawn
+// into the stroke's own full-screen layer; while the stroke is going the layer
+// is shown on top of the painting, and when it ends it is laid into the
+// painting once at the brush's alpha × Opacity.
+// ---------------------------------------------------------------------------
+class Mark {
+  constructor(brush) {
+    this.brush = brush;
+    this.p = BP();
+    this.alpha = BRUSHES[brush].alpha * this.p.brushOpacity / 100;
+    const pd = paint.pixelDensity();
+    this.c = document.createElement('canvas');
+    this.c.width = paint.elt.width; this.c.height = paint.elt.height;
+    this.ctx = this.c.getContext('2d');
+    this.ctx.setTransform(pd, 0, 0, pd, 0, 0);
+    this.pd = pd;
+    this.box = null;   // area stamped so far [x0, y0, x1, y1], CSS px
+    this.done = false;
+  }
+  stamp(x, y, scale) {
+    if (this.done) return;
+    const s = this.p.size * scale, m = s * 0.8 + 3;   // every stamp shape fits within 0.65 s
+    this.box = unionRect(this.box, [x - m, y - m, x + m, y + m]);
+    STAMPS[this.brush](this.ctx, x, y, s, S.color);
+  }
+  clear() { this.ctx.clearRect(0, 0, width, height); this.box = null; }
+  rect() { return this.box; }
+  // only the stamped area is drawn, not the whole full-screen layer
+  drawOnto(ctx) {
+    const r = clipRect(this.box, this.pd);
+    if (!r) return;
+    const [x, y, w, h] = r, pd = this.pd;
+    ctx.save();
+    ctx.globalCompositeOperation = this.p.blend === 'multiply' ? 'multiply' : 'source-over';
+    ctx.globalAlpha = this.alpha;
+    ctx.drawImage(this.c, x, y, w, h, x / pd, y / pd, w / pd, h / pd);
+    ctx.restore();
+  }
+  finish() {
+    if (this.done) return;
+    this.done = true;
+    paintChanged(this.box);
+    this.drawOnto(paint.drawingContext);
+    this.c.width = this.c.height = 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // p5
 //   paint   : 2D buffer holding the actual pigment (what Save PNG writes out)
 //   flowG   : WebGL buffer that runs the marbling drift pass on `paint`
 //   canvas  : WebGL main canvas, shows `paint` through the water surface
 // ---------------------------------------------------------------------------
 let blots = [];
+
+// Rectangles [x0, y0, x1, y1] in CSS px. null = empty.
+function unionRect(a, b) {
+  if (!a) return b; if (!b) return a;
+  return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+}
+// A CSS-px rectangle as whole device pixels [x, y, w, h], clipped to the canvas (null if empty)
+function clipRect(r, pd) {
+  if (!r) return null;
+  const x0 = Math.max(0, Math.floor(r[0] * pd) - 2), y0 = Math.max(0, Math.floor(r[1] * pd) - 2);
+  const x1 = Math.min(Math.round(width * pd), Math.ceil(r[2] * pd) + 2);
+  const y1 = Math.min(Math.round(height * pd), Math.ceil(r[3] * pd) + 2);
+  return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
+}
+
+// The view (painting + wet paint on top) is only rebuilt where something
+// changed: the area the wet paint covered last frame and covers now, plus
+// any area painted into since. A full copy is made only when the whole
+// painting changed (marbling drift, bleed, clear, resize) or the view is new.
+let viewOK = false;        // view matches the painting outside viewWetRect
+let viewWetRect = null;    // where wet paint was drawn into the view last frame
+let paintDirtyRect = null; // painting changed here since the view was rebuilt
+let paintAllDirty = true;  // the whole painting changed
+function paintChanged(r) { paintDirtyRect = unionRect(paintDirtyRect, r); }
+function wetRect() {
+  let r = null;
+  for (const b of blots) if (b.mask) r = unionRect(r, [b.ox, b.oy, b.ox + b.side, b.oy + b.side]);
+  for (const m of marks) r = unionRect(r, m.rect());
+  return r;
+}
+let marks = [];   // strokes of Solid / Wedge still being drawn
 let paint, view, flowG, displayShader, flowShader;   // view = painting + wet blots, for display
 let wet, bleedShader, wetShader;   // wet = where fresh paint is (white = just laid, black = dry)
 let waveT = 0, flowT = 0, flowAcc = 0, bleedAcc = 0;
@@ -869,6 +1060,7 @@ function makeBuffers(w, h, old, oldWet) {
   np.background(255);
   if (old) { np.image(old, 0, 0); old.remove(); }
   paint = np;
+  paintAllDirty = true;
   const nw = createGraphics(w, h);
   nw.pixelDensity(PD());
   nw.background(0);
@@ -921,6 +1113,7 @@ function gpuPass(sh, src, dst, set) {
   ctx.globalCompositeOperation = 'copy';
   ctx.drawImage(flowG.elt, 0, 0, dst.elt.width, dst.elt.height);
   ctx.restore();
+  if (dst === paint) paintAllDirty = true;
 }
 
 function flowPass(dt) {
@@ -970,18 +1163,32 @@ function draw() {
     if (bleedAcc >= 1 / BLEED_HZ) { bleedPass(bleedAcc); bleedAcc = 0; }
   }
 
-  // Wet blots are shown on top of the painting without being part of it yet
+  // Wet blots and strokes still being drawn are shown on top of the painting
+  // without being part of it yet
+  marks = marks.filter(m => !m.done);
   let shown = paint;
-  if (blots.length) {
+  if (blots.length || marks.length) {
     const v = view.drawingContext;
+    const cur = wetRect();
     v.save();
     v.setTransform(1, 0, 0, 1, 0, 0);
-    v.globalCompositeOperation = 'copy';
-    v.drawImage(paint.elt, 0, 0);
+    if (!viewOK || paintAllDirty) {
+      v.globalCompositeOperation = 'copy';
+      v.drawImage(paint.elt, 0, 0);
+    } else {
+      // the painting is opaque, so drawing it normally replaces what's there
+      const r = clipRect(unionRect(unionRect(viewWetRect, cur), paintDirtyRect), view.pixelDensity());
+      if (r) v.drawImage(paint.elt, r[0], r[1], r[2], r[3], r[0], r[1], r[2], r[3]);
+    }
     v.restore();
     for (const b of blots) b.drawOnto(v);
+    for (const m of marks) m.drawOnto(v);
     shown = view;
+    viewOK = true; viewWetRect = cur;
+  } else {
+    viewOK = false;
   }
+  paintDirtyRect = null; paintAllDirty = false;
 
   shader(displayShader);
   displayShader.setUniform('uTex', shown);
@@ -1011,8 +1218,11 @@ function keyPressed() {
 const pads = new Map();   // pointerId -> { x, y, group }
 let tools = [];           // groups of pads acting as one brush
 
-// Splatter: a few small droplets scattered around the point instead of one blot
-function spawn(sx, sy, held = false, scale = 1) {
+// Paint at a point: a stamp into the tool's stroke for Solid / Wedge,
+// a few small droplets scattered around the point for Splatter,
+// otherwise a new watercolor blot (returned, so a held press can keep growing it).
+function spawn(sx, sy, held = false, scale = 1, tool = null) {
+  if (tool && tool.mark) { const [dx, dy] = disp(sx, sy, waveT); tool.mark.stamp(sx + dx, sy + dy, scale); return null; }
   if (S.brush !== 'splatter') return spawnOne(sx, sy, held, scale);
   const n = 3 + Math.floor(Math.random() * 4);
   let first = null;
@@ -1108,7 +1318,8 @@ function activate(t) {
   t.maxCount = t.pads.size;
   t.ax = t.x; t.ay = t.y;
   t.pressT = millis();
-  t.blot = spawn(t.x, t.y, BP().grow > 0, widthAt(0));
+  if (BRUSHES[S.brush].kind === 'mark') { t.mark = new Mark(S.brush); marks.push(t.mark); }
+  t.blot = spawn(t.x, t.y, BP().grow > 0, widthAt(0), t);
   t.lastKey = [...t.pads].sort().join(',');
   t.lastC = t.pads.size ? centroid(t.pads) : null;
 }
@@ -1123,7 +1334,7 @@ function strokeTo(t) {
     release(t); // moving turns a press into a stroke: stop growing the first blot
     t.ax += (dx / dist) * step;
     t.ay += (dy / dist) * step;
-    spawn(t.ax, t.ay, false, scale);
+    spawn(t.ax, t.ay, false, scale, t);
     dx = t.x - t.ax; dy = t.y - t.ay;
     dist = Math.hypot(dx, dy);
   }
@@ -1156,6 +1367,7 @@ function updateTools(now) {
       strokeTo(t);
     } else if (now - t.lostAt >= S.grace) {
       release(t);
+      if (t.mark) t.mark.finish();   // the stroke goes into the painting
       t.ended = true;
     } else {
       t.lastC = null; t.lastKey = '';            // waiting for a pad to come back
@@ -1256,6 +1468,9 @@ function addSliders(boxId, list) {
 }
 
 function buildUI() {
+  const showFps = () => { for (const v of [30, 60]) $('fps' + v).classList.toggle('on', S.fps === v); };
+  for (const v of [30, 60]) $('fps' + v).onclick = () => { S.fps = v; frameRate(v); showFps(); persist(); };
+  frameRate(S.fps); showFps();
   for (const [id, v] of [['pd1', 1], ['pd15', 1.5], ['pd2', 2]]) {
     $(id).classList.toggle('on', S.pd === v);
     $(id).onclick = () => { S.pd = v; persist(); location.reload(); };
@@ -1320,21 +1535,24 @@ document.addEventListener('fullscreenchange', () => {
 
 // Brush section of the panel
 function buildBrushUI() {
-  const grid = $('brushTypes');
+  const list = $('brushTypes');
   for (const [id, b] of Object.entries(BRUSHES)) {
     const btn = document.createElement('button');
-    btn.className = 'b'; btn.id = 'brush_' + id; btn.textContent = b.label;
+    btn.className = 'brushRow'; btn.id = 'brush_' + id;
+    btn.innerHTML = `<span>${b.label}</span><canvas></canvas>`;
     btn.onclick = () => { S.brush = id; showBrush(); persist(); };
-    grid.appendChild(btn);
+    list.appendChild(btn);
   }
   // the existing Blot size slider becomes Brush size
   const sizeCtl = $('s_size').closest('.ctl');
   sizeCtl.querySelector('label').firstChild.textContent = 'Brush size (px) ';
   $('brushBox').appendChild(sizeCtl);
   addSliders('brushBox', BRUSH_SLIDERS);
+  addSliders('displaySliders', DISPLAY_SLIDERS);
   $('resetBrush').onclick = () => {
-    Object.assign(S, BRUSH_DEFAULTS);
-    for (const key of ['size', 'brushOpacity', 'dotSize']) {
+    const dot = S.dotSize;   // the color circle isn't a brush setting
+    Object.assign(S, BRUSH_DEFAULTS, { dotSize: dot });
+    for (const key of ['size', 'brushOpacity']) {
       $(`s_${key}`).value = S[key];
       $(`v_${key}`).textContent = S[key].toFixed(0);
     }
@@ -1343,13 +1561,102 @@ function buildBrushUI() {
   showBrush(); applyDot();
 }
 function showBrush() {
-  for (const id of Object.keys(BRUSHES)) $('brush_' + id).classList.toggle('on', S.brush === id);
+  for (const id of Object.keys(BRUSHES)) {
+    $('brush_' + id).classList.toggle('on', S.brush === id);
+    drawPreview(id);
+  }
+}
+
+// ----- Sample strokes in the brush list -----
+// Each brush's sample is drawn once, in black, into a mask; the row's canvas
+// shows the mask in dark gray, or white on the chosen (blue) row.
+const previewMasks = {};
+
+// A gentle wave across the row, as points every 2 px
+function previewPath(w, h) {
+  const pts = [], x0 = 16, x1 = w - 16;
+  for (let x = x0; x <= x1; x += 2) {
+    const t = (x - x0) / (x1 - x0);
+    pts.push([x, h / 2 + Math.sin(t * Math.PI * 2 - 0.6) * h * 0.14, t]);
+  }
+  return pts;
+}
+
+// Watercolor sample: the same idea as Blot, smaller and simpler. Along the path,
+// overlapping stacks of faint, freshly deformed polygons, growing from thin to
+// full width like a real stroke does.
+function previewBlob(ctx, x, y, R) {
+  const base = deform(Array.from({ length: 8 }, (_, k) => {
+    const a = k / 8 * Math.PI * 2;
+    return [Math.cos(a), Math.sin(a), 0.8 * (0.25 + Math.random() * 0.75)];
+  }), 4);
+  for (let l = 0; l < 5; l++) {
+    const pts2 = deform(base, 2), r = R * (0.7 + l * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(x + pts2[0][0] * r, y + pts2[0][1] * r);
+    for (let k = 1; k < pts2.length; k++) ctx.lineTo(x + pts2[k][0] * r, y + pts2[k][1] * r);
+    ctx.closePath(); ctx.fill();
+  }
+}
+function previewWatercolor(ctx, pts) {
+  ctx.fillStyle = 'rgba(0,0,0,0.07)';
+  for (let i = 0; i < pts.length; i += 4) {
+    const [x, y, t] = pts[i];
+    previewBlob(ctx, x, y, 13 * (0.35 + 0.65 * Math.min(1, t * 2.2)) * (t > 0.92 ? 1 - (t - 0.92) * 5 : 1));
+  }
+}
+// Splatter sample: small droplets scattered along the path, like spawn() does
+function previewSplatter(ctx, pts) {
+  ctx.fillStyle = 'rgba(0,0,0,0.16)';
+  for (let i = 0; i < pts.length; i += 7) {
+    const [x, y] = pts[i];
+    for (let j = 0; j < 3; j++) {
+      const a = Math.random() * Math.PI * 2, d = 16 * Math.sqrt(Math.random());
+      previewBlob(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, 13 * (0.12 + Math.random() * 0.33) * 1.6);
+    }
+  }
+}
+
+// Stamp brushes: stamped along the path at the brush's own spacing
+function previewStamps(ctx, id, pts) {
+  const b = BRUSHES[id], step = Math.max(2, b.p.spacing * b.pv);
+  let last = null;
+  for (const [x, y] of pts) {
+    if (last && Math.hypot(x - last[0], y - last[1]) < step) continue;
+    STAMPS[id](ctx, x, y, b.pv, '#000000');
+    last = [x, y];
+  }
+}
+
+function drawPreview(id) {
+  const row = $('brush_' + id), cv = row.querySelector('canvas');
+  const d = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 240, h = cv.clientHeight || 60;
+  if (!previewMasks[id] || previewMasks[id].w !== w) {
+    const m = document.createElement('canvas');
+    m.width = Math.round(w * d); m.height = Math.round(h * d);
+    const mctx = m.getContext('2d');
+    mctx.setTransform(d, 0, 0, d, 0, 0);
+    const pts = previewPath(w, h);
+    if (id === 'splatter') previewSplatter(mctx, pts);
+    else if (BRUSHES[id].kind === 'blot') previewWatercolor(mctx, pts);
+    else previewStamps(mctx, id, pts);
+    previewMasks[id] = { c: m, w };
+  }
+  const m = previewMasks[id].c;
+  cv.width = m.width; cv.height = m.height;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(m, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = S.brush === id ? '#fff' : '#333';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  // a see-through brush looks see-through in its sample too (but stays readable)
+  cv.style.opacity = Math.max(0.45, BRUSHES[id].alpha || 1);
 }
 function applyDot() {
   const d = $('colorDot'), z = S.dotSize;
   d.style.width = d.style.height = z + 'px';
   d.style.borderWidth = Math.max(4, Math.round(z / 30)) + 'px';
-  d.style.setProperty('--dotfont', Math.round(z / 16) + 'px');
 }
 
 function togglePanel() {
@@ -1360,7 +1667,9 @@ function togglePanel() {
 function clearCanvas() {
   for (const b of blots) b.free();
   blots = [];
+  for (const m of marks) m.clear();   // a stroke in progress keeps going on the clean page
   paint.background(255);
+  paintAllDirty = true;
   wet.background(0);
   wetUntil = 0;
 }
@@ -1495,7 +1804,9 @@ function setFrozen(on) {
 
 function boardState(on) {
   $('boardSection').classList.toggle('disabled', !on);
+  $('boardAdv').classList.toggle('disabled', !on);
   if (on) {
+    setFrozen(false);   // drop a test freeze made without the sensor; the board reports its own
     sensorLastUpdate = 0;
     needSync = true;
     send('?');   // ask the board for its current settings
@@ -1587,7 +1898,9 @@ function buildBoardControls() {
   $('whiteBtn').onclick = () => send('w');
   $('clearWhiteBtn').onclick = () => send('c');
   $('hcBtn').onclick = () => { hcLines = []; send('P'); };
-  $('freezeBtn').onclick = () => send('F');
+  // with the sensor: the board freezes (and reports FREEZE back);
+  // without it: freeze here, which only shows the lock (for testing)
+  $('freezeBtn').onclick = () => writer ? send('F') : setFrozen(!frozen);
   $('connectBtn').onclick = connectSensor;
   $('hcCopy').onclick = () => {
     $('hcText').select();
