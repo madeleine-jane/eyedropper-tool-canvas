@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Eyedropper watercolor — v2026-12-17_1951</title>
+<title>Eyedropper watercolor — v2026-12-19_1309</title>
 <!--
-  BRUSH LIST (v2026-12-17_1951): the brush types are a list styled after
+  BRUSH LIST (v2026-12-19_1309): the brush types are a list styled after
     Procreate's brush library: each row is the brush name over a sample
     stroke drawn with that brush; the chosen row is blue with a white stroke.
     Brushes: Watercolor (the original wet-on-wet blooms that bleed), Solid
@@ -17,13 +17,19 @@
     Replaces Wash / Detail / Dry brush / Splatter; a saved choice of one of
     those falls back to Watercolor.
 
-  BRUSH OPTIONS (v2026-12-17_1951): the ◐ panel has a Brush section:
-    Reset brush (top) puts the brush settings back to their defaults.
-    Brush type (see BRUSH LIST above).
-    Brush size (5-350 px), Opacity (whole-mark opacity).
-    These, and Color circle size (in Advanced settings), are remembered by the browser.
+  MENU (v2026-12-19_1309): always open on the left; the painting area starts at
+    its right edge, so nothing is painted behind it.
+    Top to bottom: the brush list, Brush size (5-350 px), and the live color as
+    a box that fills the rest of the visible screen; then, after scrolling
+    down, Connect sensor, Full screen, Advanced settings.
+    There is no opacity control: marks are always at the brush's full strength
+    (Wedge keeps its built-in 35%).
+    Scrolling: swipe anywhere; the empty strip right of the controls is there for it. A
+    swipe that starts on a slider scrolls; sliders only move when dragged
+    sideways or tapped (see menuGestures).
+    Brush and Brush size are remembered by the browser.
 
-  SPEED-UPS (v2026-12-17_1951), for slower laptops; the look is unchanged:
+  SPEED-UPS (v2026-12-19_1309), for slower laptops; the look is unchanged:
     - The view (painting + wet paint) is rebuilt only around the wet paint,
       not copied whole every frame (full copy only after drift, bleed, clear
       or resize). Solid / Wedge strokes draw only the area they've covered.
@@ -32,10 +38,11 @@
     - Advanced settings > Frame rate: 60 or 30 fps (remembered).
     The biggest saving on a slow computer is still Sharpness 1.5× or 1×.
 
-  ADVANCED SETTINGS (v2026-12-17_1951): at the bottom of the ◐ panel, a
+  ADVANCED SETTINGS (v2026-12-19_1309): at the bottom of the menu, a
     closed-by-default "Advanced settings" dropdown holds all the tuning
     controls again: Freeze color (works without the sensor too, for testing:
-    then it only shows the lock), Display (Color circle size), Board settings
+    then it only shows the lock), Color
+    sensor (color code, White balance / Clear white), Board settings
     (enabled once the sensor is connected),
     Color adjustments, Watercolor blot, Bleed, Touch tool, Water surface,
     Mixing, Canvas (Clear, Save PNG, Copy settings, Reset sliders), Sharpness.
@@ -43,22 +50,19 @@
     sliders back to the defaults hardcoded in this file. Settings saved by the
     old tuning sketch (wc-sketch-settings-v2) are still ignored.
 
-  DISPLAY VERSION (v2026-12-17_1951) for showing to people.
+  DISPLAY VERSION (v2026-12-19_1309) for showing to people.
     Made from watercolor-sketch_2026-12-07_2359. The defaults hardcoded in
     this file are the look shown to people.
-    On screen: the color circle, a Clear canvas button
-    (top right), and the ◐ button, which shows the panel: brushes, Connect
-    sensor, Full screen, White balance / Clear white, and the
-    Advanced settings dropdown. The panel starts hidden; after the first
-    Connect the sensor reconnects by itself, so it can usually stay hidden.
-    Full screen: the button in the panel, or the F key.
-    A big white lock sits over the circle when the color is frozen.
+    On screen: the menu (left) and a Clear canvas button (top right). After
+    the first Connect the sensor reconnects by itself.
+    Full screen: the button in the menu, or the F key.
+    A big white lock sits over the color rectangle when the color is frozen.
 
   Wet-on-wet watercolor painter (p5.js), laptop + touchscreen version
-  Version: 2026-12-17_1951
+  Version: 2026-12-19_1309
   Open in Chrome or Edge. Loads p5 from the internet (CDN) each time.
   Wet-on-wet watercolor painter (p5.js)
-  Version: 2026-12-17_1951
+  Version: 2026-12-19_1309
 
   Shapes follow Tyler Hobbs' watercolor method:
     base polygon -> recursive midpoint deformation (Gaussian, per-edge variance)
@@ -69,7 +73,7 @@
   Active blots emit layers in the same frames, so overlapping colors interleave
   the way Hobbs describes for color mixing.
 
-  Water surface (v2026-12-17_1951):
+  Water surface (v2026-12-19_1309):
     Undulation is display-only: the paint is shown through a moving
     sine-wave surface (WebGL shader), so it wobbles but stays put.
     Marbling drift actually moves the paint along a slow swirling,
@@ -80,25 +84,25 @@
   Color pickup now strips out the white paper showing through thin paint
   before mixing, so dragging through your own strokes no longer goes gray.
 
-  Color sensor (v2026-12-17_1951):
+  Color sensor (v2026-12-19_1309):
     The paint color comes from an AS7341 on a QT Py ESP32-S3 running
     as7341_rgb.ino, plugged into this computer and read with Web Serial
     (Chrome or Edge). The board sends "RGB r g b" lines already fully
-    color-processed; this page only smooths them. The circle shows the live
+    color-processed; this page only smooths them. The rectangle in the menu shows the live
     sensor color, and each new blot takes that color when it is dropped.
     After the first Connect, the page reconnects by itself on reload and when
     the board is replugged, if the browser remembers the permission.
     Only one program can hold the port: close the color viewer, Arduino
     Serial Monitor, and any other tab using it, and disconnect to upload.
 
-  Freeze (v2026-12-17_1951): a button on the board's A0 (or Freeze color in the panel)
-    holds the current color; a lock shows on the circle.
+  Freeze (v2026-12-19_1309): a button on the board's A0 (or Freeze color in the panel)
+    holds the current color; a lock shows on the color rectangle.
 
-  Touch tool (v2026-12-17_1951): pads of a multi-pad object (3, in a triangle) that land
+  Touch tool (v2026-12-19_1309): pads of a multi-pad object (3, in a triangle) that land
     close together within a short window act as one brush, painting at their
     middle. Settings under Touch tool; Pads per tool = 1 for finger painting.
 
-  Sensor controls (v2026-12-17_1951), carried over from color_viewer_as7341:
+  Sensor controls (v2026-12-19_1309), carried over from color_viewer_as7341:
     White balance / Clear white and the Board settings sliders send commands
     to the board (w, c, E, L, G, A, X, S, T, P). They last until the board
     restarts; "Copy settings for sketch" prints lines to hardcode in the .ino.
@@ -107,14 +111,14 @@
     becomes paint. They are saved with the other sliders.
     The viewer's W / C keys are not carried over: C already clears the canvas.
 
-  True color (v2026-12-17_1951): layers no longer get fainter toward the
+  True color (v2026-12-19_1309): layers no longer get fainter toward the
   edge; a share of edge layers is skipped instead. Very faint layers were
   rounding the paint darker than the chosen color as it built up.
 
-  Exact color (v2026-12-17_1951): layers build each blot's shape in its own
+  Exact color (v2026-12-19_1309): layers build each blot's shape in its own
   mask; the exact color is applied once, so rounding can't shift the hue.
 
-  Bleed (v2026-12-17_1951): once a blot settles, its paint keeps seeping
+  Bleed (v2026-12-19_1309): once a blot settles, its paint keeps seeping
   outward for Bleed time seconds into a lighter halo up to Bleed distance
   px wide, so neighboring colors slowly run into each other. A "wet" map
   records where fresh paint is; it dries out linearly, and only wet paint
@@ -122,16 +126,16 @@
   can bleed into it. The strokes themselves keep their color: the bleed only
   ever adds pigment.
 
-  Stroke width (v2026-12-17_1951): a stroke starts thin and widens the longer it's
+  Stroke width (v2026-12-19_1309): a stroke starts thin and widens the longer it's
   pressed. It starts at Stroke start width × Blot size and reaches the full
   Blot size after Width ramp time. Start width 1 (or ramp 0) = even strokes.
 
-  Keys: H = hide panel, C = clear, S = save PNG
+  Keys: C = clear, F = full screen, S = save PNG
 -->
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <style>
-/* Wet-on-wet watercolor — Version: 2026-12-17_1951 */
-  :root { --panel-w: 340px; }
+/* Wet-on-wet watercolor — Version: 2026-12-19_1309 */
+  :root { --panel-w: 340px; }   /* menu width */
   html, body { margin: 0; padding: 0; overflow: hidden; background: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     -webkit-user-select: none; user-select: none; }
@@ -141,32 +145,28 @@
     -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   #panel { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 
-  #toggle { position: fixed; top: 16px; left: 16px; z-index: 20;
-    width: 56px; height: 56px; border-radius: 50%; border: 1px solid #0002;
-    background: #fffe; font-size: 26px; cursor: pointer; box-shadow: 0 2px 10px #0002; }
-
+  /* The menu is always open; the painting area (p5 puts its canvas in <main>)
+     starts at its right edge. */
+  main { position: fixed; top: 0; left: var(--panel-w); }
   #panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--panel-w); z-index: 10;
-    background: #fbfaf7f0; border-right: 1px solid #0001; box-shadow: 2px 0 16px #0001;
-    padding: 84px 20px 24px; box-sizing: border-box; overflow-y: auto;
-    transition: transform .25s ease; touch-action: pan-y; }
-  #panel.hidden { transform: translateX(-105%); }
+    background: #fbfaf7; border-right: 1px solid #0002;
+    padding: 20px 56px 24px 20px;   /* wide right side: an empty strip to scroll with a finger */
+    box-sizing: border-box; overflow-y: auto; touch-action: pan-y; }
 
   h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #777;
     margin: 22px 0 10px; font-weight: 600; }
 
-  #colorDot { position: fixed; left: 24px; bottom: 24px; z-index: 20;
-    width: 240px; height: 240px; border-radius: 50%; border: 8px solid #fff;
-    box-shadow: 0 2px 14px #0003; background: #e3ef87; }
-  #colorDot.stale { opacity: 0.45; }
-  #colorDot { pointer-events: none; }  /* the tool can paint over the circle */
-  /* freeze mode: dark ring and a big white lock over the circle */
-  #colorDot.frozen { border-color: #222; }
-  #colorDot.frozen::after { content: ''; position: absolute; inset: 0;
+  /* The live color, in the menu under Brush size */
+  #colorRect { position: relative; box-sizing: border-box; width: 100%; margin: 4px 0 0;
+    border-radius: 14px; border: 1px solid #0003; background: #e3ef87; }
+  #colorRect.stale { opacity: 0.45; }
+  /* freeze mode: dark outline and a big white lock over the rectangle */
+  #colorRect.frozen { border: 5px solid #222; }
+  #colorRect.frozen::after { content: ''; position: absolute; inset: 0; margin: auto;
+    width: min(75%, 190px); height: 82%;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='10.5' width='15' height='11' rx='2.5' fill='white'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='15.4' r='1.6' fill='%23222'/%3E%3Crect x='11.1' y='15.6' width='1.8' height='3.2' rx='.9' fill='%23222'/%3E%3C/svg%3E")
-      center / 48% no-repeat;
+      center / contain no-repeat;
     filter: drop-shadow(0 1px 4px #0008); }
-  #colorDot { transition: left .25s ease; }
-  body.panel-open #colorDot { left: calc(var(--panel-w) + 24px); }
   #sensorStatus { font-size: 14px; color: #555; margin-top: 10px; line-height: 1.35; }
   #sensorHex { font-variant-numeric: tabular-nums; color: #222; }
 
@@ -174,6 +174,10 @@
   .ctl label { display: flex; justify-content: space-between; font-size: 15px; color: #333; margin-bottom: 4px; }
   .ctl label span { color: #888; font-variant-numeric: tabular-nums; }
   input[type=range] { width: 100%; height: 36px; -webkit-appearance: none; appearance: none; background: transparent; }
+  /* Sliders are moved by menuGestures(), not by the browser, so a swipe that
+     starts on one scrolls the menu instead of changing it */
+  .sl { display: block; cursor: pointer; }
+  .sl input { display: block; margin: 0; pointer-events: none; }
   input[type=range]::-webkit-slider-runnable-track { height: 6px; background: #ddd; border-radius: 3px; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px;
     border-radius: 50%; background: #333; margin-top: -11px; }
@@ -198,7 +202,6 @@
 
   /* Display version: the panel shows only the .keep parts; the rest is inside Advanced settings.
      Anything else placed directly in the panel is hidden. */
-  :root { --panel-w: 300px; }
   #panel > * { display: none !important; }
   #panel > .keep { display: block !important; }
   #panel > .keep.row { display: flex !important; }
@@ -211,7 +214,11 @@
   .brushRow:active { background: #0000000d; }
   .brushRow.on { background: #4a88f0; color: #fff; }
   .brushRow canvas { display: block; width: 100%; height: 60px; pointer-events: none; }
-  #panel > .keep.first { margin-top: 0; }
+  /* The color box takes whatever height the brushes leave (at least 120px) */
+  #panel > #firstScreen { display: flex !important; flex-direction: column; min-height: 100%; margin-bottom: 32px; }
+  #firstScreen > * { flex: none; }
+  #firstScreen > h2 { margin-top: 0; }
+  #firstScreen > #colorRect { flex: 1 0 120px; }
   /* Advanced settings dropdown: a header row with a chevron that opens the rest */
   #advanced { margin-top: 22px; border-top: 1px solid #0001; padding-top: 6px; }
   #advanced > summary { list-style: none; cursor: pointer; display: flex; align-items: center;
@@ -225,18 +232,16 @@
 </style>
 </head>
 <body>
-<button id="toggle" title="Show / hide controls (H)">◐</button>
-<div id="colorDot" title="Live color from the sensor"></div>
-
 <button id="clearFloat">Clear canvas</button>
 
-<div id="panel" class="hidden">
-  <div class="row keep first">
-    <button class="b" id="resetBrush">Reset brush</button>
+<div id="panel">
+  <!-- fills the visible height of the menu; everything after it is a scroll away -->
+  <div id="firstScreen" class="keep">
+    <h2>Brush</h2>
+    <div id="brushTypes"></div>
+    <div id="brushBox"></div>
+    <div id="colorRect" title="Live color from the sensor"></div>
   </div>
-  <h2 class="keep">Brush</h2>
-  <div id="brushTypes" class="keep"></div>
-  <div id="brushBox" class="keep"></div>
 
   <h2 class="keep">Color sensor</h2>
   <div class="row keep">
@@ -246,18 +251,6 @@
     <button class="b" id="fsBtn">Full screen</button>
   </div>
   <div id="sensorStatus" class="keep">Not connected. Click Connect sensor and choose the QT Py.</div>
-  <div id="sensorStatus2" class="keep" style="font-size:13px;color:#888;margin-top:4px">Color: <span id="sensorHex"></span></div>
-  <div id="sensorMsg" class="keep"></div>
-
-  <div id="boardSection" class="section disabled keep">
-    <h2>White reference</h2>
-    <div class="hint">Hold white paper at your normal sensing distance, then press White balance. Saved on the board; Clear white goes back to the white hardcoded in the sketch.</div>
-    <div class="row">
-      <button class="b" id="whiteBtn">White balance</button>
-      <button class="b" id="clearWhiteBtn">Clear white</button>
-    </div>
-    <div class="warn" id="whiteWarn"></div>
-  </div>
 
   <!-- Advanced settings: everything else, folded away. Remembered by this
        browser (see ADV_KEY); Reset sliders puts the sliders back. -->
@@ -271,8 +264,18 @@
     </div>
     <div class="hint" style="margin-top:6px">Same as the button on the sensor: holds the current color until pressed again. Works without the sensor too, for testing: it then only shows the lock.</div>
 
-    <h2>Display</h2>
-    <div id="displaySliders"></div>
+    <h2>Color sensor</h2>
+    <div style="font-size:13px;color:#888">Color: <span id="sensorHex"></span></div>
+    <div id="sensorMsg"></div>
+    <div id="boardSection" class="section disabled">
+      <h2>White reference</h2>
+      <div class="hint">Hold white paper at your normal sensing distance, then press White balance. Saved on the board; Clear white goes back to the white hardcoded in the sketch.</div>
+      <div class="row">
+        <button class="b" id="whiteBtn">White balance</button>
+        <button class="b" id="clearWhiteBtn">Clear white</button>
+      </div>
+      <div class="warn" id="whiteWarn"></div>
+    </div>
 
     <h2>Board settings</h2>
     <div id="boardAdv" class="section disabled">
@@ -341,7 +344,7 @@
       <button class="b" id="fps30">30 fps</button>
     </div>
   </details>
-  <div class="ver keep">v2026-12-17_1951</div>
+  <div class="ver keep">v2026-12-19_1309</div>
 </div>
 
 <script>
@@ -412,7 +415,7 @@ const STORE_KEY = 'wc-sketch-settings-v2';
 //   kind 'blot': the watercolor engine (Blot class).
 //   kind 'mark': a stroke made of stamps (see STAMPS). The stamps go into the
 //     stroke's own layer at full strength, and the layer is laid on the
-//     painting once at `alpha` × Opacity, so a stroke doesn't darken where it
+//     painting once at `alpha`, so a stroke doesn't darken where it
 //     crosses itself but separate strokes build up. Marks don't bleed.
 //   pv: size of the sample stroke in the brush list (px).
 const BRUSHES = {
@@ -445,22 +448,13 @@ const STAMPS = {
     ctx.restore();
   },
 };
-const BRUSH_DEFAULTS = { brush: 'wash', size: S.size, brushOpacity: 100, dotSize: 240 };
-const BRUSH_SLIDERS = [
-  ['brushOpacity', 'Opacity (%)',          5,   100, 1,  100, v => v.toFixed(0)],
-];
-// in Advanced settings > Display (saved with the brush settings, under BRUSH_KEY)
-const DISPLAY_SLIDERS = [
-  ['dotSize',      'Color circle size (px)', 120, 480, 10, 240, v => v.toFixed(0)],
-];
+const BRUSH_DEFAULTS = { brush: 'wash', size: S.size };
 Object.assign(S, BRUSH_DEFAULTS);
 const BRUSH_KEY = 'wc-display-brush';
 try {
   const saved = JSON.parse(localStorage.getItem(BRUSH_KEY) || '{}');
   if (BRUSHES[saved.brush]) S.brush = saved.brush;
   if (saved.size >= 5 && saved.size <= 350) S.size = saved.size;
-  if (saved.brushOpacity >= 5 && saved.brushOpacity <= 100) S.brushOpacity = saved.brushOpacity;
-  if (saved.dotSize >= 120 && saved.dotSize <= 480) S.dotSize = saved.dotSize;
 } catch (e) {}
 // Advanced settings (the sliders, Mixing, Show touch points, Sharpness) are
 // remembered too, under their own key. Values outside a slider's range are ignored.
@@ -478,12 +472,11 @@ try {
 function persist() {
   try {
     localStorage.setItem(BRUSH_KEY, JSON.stringify(
-      { brush: S.brush, size: S.size, brushOpacity: S.brushOpacity, dotSize: S.dotSize }));
+      { brush: S.brush, size: S.size }));
     const adv = { blend: S.blend, pd: S.pd, fps: S.fps, showPads: !!S.showPads };
     for (const [key] of ALL_SLIDERS) if (key !== 'size') adv[key] = S[key];
     localStorage.setItem(ADV_KEY, JSON.stringify(adv));
   } catch (e) {}
-  applyDot();
 }
 // Current settings with the brush type's overrides applied
 const BP = () => ({ ...S, ...BRUSHES[S.brush].p });
@@ -819,7 +812,6 @@ class Blot {
     this.refreshTint();
     ctx.save();
     ctx.globalCompositeOperation = this.p.blend === 'multiply' ? 'multiply' : 'source-over';
-    ctx.globalAlpha = this.p.brushOpacity / 100;   // Opacity slider: the whole mark
     ctx.drawImage(this.tint, this.ox, this.oy, this.side, this.side);
     ctx.restore();
   }
@@ -966,13 +958,13 @@ class Blot {
 // Mark: one stroke of a 'mark' brush (Solid, Wedge). Stamps are drawn
 // into the stroke's own full-screen layer; while the stroke is going the layer
 // is shown on top of the painting, and when it ends it is laid into the
-// painting once at the brush's alpha × Opacity.
+// painting once at the brush's alpha.
 // ---------------------------------------------------------------------------
 class Mark {
   constructor(brush) {
     this.brush = brush;
     this.p = BP();
-    this.alpha = BRUSHES[brush].alpha * this.p.brushOpacity / 100;
+    this.alpha = BRUSHES[brush].alpha;
     const pd = paint.pixelDensity();
     this.c = document.createElement('canvas');
     this.c.width = paint.elt.width; this.c.height = paint.elt.height;
@@ -1079,9 +1071,12 @@ function makeBuffers(w, h, old, oldWet) {
   wetShader = flowG.createShader(VERT, WET_FRAG);
 }
 
+// The painting area is the window minus the menu
+const artWidth = () => Math.max(50, windowWidth - $('panel').offsetWidth);
+
 function setup() {
   pixelDensity(PD()); // sharp on Retina/4K; set PD to return 1 if it ever stutters
-  const c = createCanvas(windowWidth, windowHeight, WEBGL);
+  const c = createCanvas(artWidth(), windowHeight, WEBGL);
   noStroke();
   displayShader = createShader(VERT, DISPLAY_FRAG);
   makeBuffers(width, height);
@@ -1199,13 +1194,12 @@ function draw() {
 }
 
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+  resizeCanvas(artWidth(), windowHeight);
   makeBuffers(width, height, paint, wet);
 }
 
 function keyPressed() {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-  if (key === 'h' || key === 'H') togglePanel();
   if (key === 'c' || key === 'C') clearCanvas();
   if (key === 'f' || key === 'F') toggleFullscreen();
   if (key === 's' || key === 'S') saveArt();
@@ -1383,7 +1377,7 @@ let overlay = null, overlayDirty = false;
 function drawPads() {
   if (!overlay) {
     overlay = document.createElement('canvas');
-    overlay.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5';
+    overlay.style.cssText = 'position:fixed;left:var(--panel-w);top:0;width:calc(100vw - var(--panel-w));height:100vh;pointer-events:none;z-index:5';
     document.body.appendChild(overlay);
   }
   const d = window.devicePixelRatio || 1;
@@ -1435,7 +1429,7 @@ function $(id) { return document.getElementById(id); }
 function setColor(hex) {
   if (hex === S.color && $('sensorHex').textContent) return;
   S.color = hex;
-  $('colorDot').style.background = hex;
+  $('colorRect').style.background = hex;
   const raw = sensorTarget && adjusted() ? `  (sensor ${toHex(sensorTarget).toUpperCase()})` : '';
   $('sensorHex').textContent = hex.toUpperCase() + raw;
 }
@@ -1498,7 +1492,6 @@ function buildUI() {
   $('clearFloat').onclick = clearCanvas;
   $('fsBtn').onclick = toggleFullscreen;
   $('saveBtn').onclick = saveArt;
-  $('toggle').onclick = togglePanel;
   $('resetBtn').onclick = () => {
     Object.assign(S, DEFAULTS);
     for (const [key, , , , , , fmt] of ALL_SLIDERS) {
@@ -1521,6 +1514,7 @@ function buildUI() {
 
   setColor(S.color);
   setBlend(S.blend);
+  menuGestures();   // last: it wraps every slider in the menu
 }
 
 // Full screen hides the browser's tabs and address bar. Esc or F leaves it.
@@ -1547,18 +1541,7 @@ function buildBrushUI() {
   const sizeCtl = $('s_size').closest('.ctl');
   sizeCtl.querySelector('label').firstChild.textContent = 'Brush size (px) ';
   $('brushBox').appendChild(sizeCtl);
-  addSliders('brushBox', BRUSH_SLIDERS);
-  addSliders('displaySliders', DISPLAY_SLIDERS);
-  $('resetBrush').onclick = () => {
-    const dot = S.dotSize;   // the color circle isn't a brush setting
-    Object.assign(S, BRUSH_DEFAULTS, { dotSize: dot });
-    for (const key of ['size', 'brushOpacity']) {
-      $(`s_${key}`).value = S[key];
-      $(`v_${key}`).textContent = S[key].toFixed(0);
-    }
-    showBrush(); persist();
-  };
-  showBrush(); applyDot();
+  showBrush();
 }
 function showBrush() {
   for (const id of Object.keys(BRUSHES)) {
@@ -1653,15 +1636,83 @@ function drawPreview(id) {
   // a see-through brush looks see-through in its sample too (but stays readable)
   cv.style.opacity = Math.max(0.45, BRUSHES[id].alpha || 1);
 }
-function applyDot() {
-  const d = $('colorDot'), z = S.dotSize;
-  d.style.width = d.style.height = z + 'px';
-  d.style.borderWidth = Math.max(4, Math.round(z / 30)) + 'px';
-}
+// ---------------------------------------------------------------------------
+// Menu gestures: scrolling and sliders
+//
+// A browser slider jumps as soon as it is touched, so a swipe meant to scroll
+// the menu changed whatever slider it started on. Here nothing happens on
+// touch-down. The first SLOP px of movement decide:
+//   sideways on a slider -> moves the slider, from where it is (no jump)
+//   anything else        -> scrolls the menu, wherever it started
+// A clean tap still works: buttons press, and a slider goes to that spot.
+// Touch scrolling itself is the browser's (touch-action: pan-y; it sends
+// pointercancel when it takes over). Mouse and pen drags scroll here, because
+// some touch screens reach the browser as a mouse.
+// ---------------------------------------------------------------------------
+function menuGestures() {
+  const panel = $('panel'), SLOP = 8, THUMB = 28;   // THUMB: slider knob width in the CSS
+  for (const input of panel.querySelectorAll('input[type=range]')) {
+    const sl = document.createElement('div');
+    sl.className = 'sl';
+    input.replaceWith(sl); sl.appendChild(input);
+  }
+  const setSlider = (input, v) => {
+    const old = input.value;
+    input.value = v;   // the browser rounds to the step and keeps it in range
+    if (input.value !== old) input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  let g = null, eatClick = false, lastScroll = -1e9;
 
-function togglePanel() {
-  const hidden = $('panel').classList.toggle('hidden');
-  document.body.classList.toggle('panel-open', !hidden);
+  panel.addEventListener('pointerdown', e => {
+    eatClick = false;
+    if (g && g.id !== e.pointerId) return;   // a second finger
+    g = null;
+    if (e.button !== 0 || e.target.closest('textarea')) return;
+    if (e.clientX >= panel.getBoundingClientRect().left + panel.clientLeft + panel.clientWidth) return;   // the scroll bar
+    const sl = e.target.closest('.sl'), input = sl && sl.firstChild;
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, top: panel.scrollTop, mode: '',
+          input, v0: input && +input.value,
+          settling: performance.now() - lastScroll < 150 };   // this touch only stops a glide
+  });
+  panel.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    if (!e.buttons) { g = null; return; }   // released where we couldn't see it
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.mode) {
+      if (Math.hypot(dx, dy) < SLOP) return;
+      g.mode = g.input && Math.abs(dx) > Math.abs(dy) ? 'slide' : 'scroll';
+      eatClick = true;
+      panel.setPointerCapture(e.pointerId);
+    }
+    if (g.mode === 'slide') {
+      const i = g.input, span = i.getBoundingClientRect().width - THUMB;
+      setSlider(i, g.v0 + dx / span * (i.max - i.min));
+    } else if (e.pointerType !== 'touch') {
+      panel.scrollTop = g.top - dy;
+    }
+  });
+  panel.addEventListener('pointerup', e => {
+    if (!g || e.pointerId !== g.id) return;
+    if (g.mode) setTimeout(() => { eatClick = false; }, 50);   // only the click this drag itself causes
+    if (!g.mode && g.input && !g.settling) {
+      const i = g.input, r = i.getBoundingClientRect();
+      const k = (e.clientX - r.left - THUMB / 2) / (r.width - THUMB);
+      setSlider(i, +i.min + Math.max(0, Math.min(1, k)) * (i.max - i.min));
+    }
+    g = null;
+  });
+  panel.addEventListener('pointercancel', e => {   // the browser took over to scroll
+    if (!g || e.pointerId !== g.id) return;
+    if (g.mode === 'slide') setSlider(g.input, g.v0);
+    g = null;
+    eatClick = false;
+  });
+  // a drag that ends on a button must not press it
+  panel.addEventListener('click', e => {
+    if (eatClick) { e.preventDefault(); e.stopPropagation(); eatClick = false; }
+  }, true);
+
+  panel.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 }
 
 function clearCanvas() {
@@ -1687,7 +1738,7 @@ function saveArt() {
 let port = null;                  // open SerialPort
 let writer = null;
 let sensorTarget = null;          // latest RGB from the board
-let sensorCurrent = null;         // smoothed color shown in the circle and used for paint
+let sensorCurrent = null;         // smoothed color shown in the menu and used for paint
 let sensorLastUpdate = 0;
 let sensorNote = '';
 let statusTimer = 0;
@@ -1712,7 +1763,7 @@ function updateSensorColor(dt) {
   if (millis() - statusTimer > 500) {
     statusTimer = millis();
     const stale = !port || !sensorLastUpdate || millis() - sensorLastUpdate > 2000;
-    $('colorDot').classList.toggle('stale', stale && !!port);
+    $('colorRect').classList.toggle('stale', stale && !!port);
     if (port) {
       setStatus(!sensorLastUpdate ? 'Sensor connected. Waiting for readings…'
         : stale ? 'Sensor connected, but no readings for 2 s.'
@@ -1797,7 +1848,7 @@ async function readLoop() {
 let frozen = false;
 function setFrozen(on) {
   frozen = on;
-  $('colorDot').classList.toggle('frozen', on);
+  $('colorRect').classList.toggle('frozen', on);
   $('freezeBtn').textContent = on ? 'Unfreeze color' : 'Freeze color';
   $('freezeBtn').classList.toggle('on', on);
 }
@@ -1811,7 +1862,7 @@ function boardState(on) {
     needSync = true;
     send('?');   // ask the board for its current settings
   } else {
-    $('colorDot').classList.add('stale');
+    $('colorRect').classList.add('stale');
     setFrozen(false);   // unknown until the board reports again
   }
 }
