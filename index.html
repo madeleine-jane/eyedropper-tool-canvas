@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Eyedropper watercolor — v2026-12-19_1330</title>
+<title>Eyedropper watercolor — v2026-12-19_1356</title>
 <!--
-  BRUSH LIST (v2026-12-19_1330): the brush types are a list styled after
+  BRUSH LIST (v2026-12-19_1356): the brush types are a list styled after
     Procreate's brush library: each row is the brush name over a sample
     stroke drawn with that brush; the chosen row is blue with a white stroke.
     Brushes: Watercolor (the original wet-on-wet blooms that bleed), Solid
@@ -17,7 +17,7 @@
     Replaces Wash / Detail / Dry brush / Splatter; a saved choice of one of
     those falls back to Watercolor.
 
-  MENU (v2026-12-19_1330): always open on the left; the painting area starts at
+  MENU (v2026-12-19_1356): always open on the left; the painting area starts at
     its right edge, so nothing is painted behind it.
     Top to bottom: the brush list, Brush size (5-350 px), and the live color as
     a box that fills the rest of the visible screen, with its hex code along
@@ -25,12 +25,13 @@
     down, Connect sensor, Full screen, Advanced settings.
     There is no opacity control: marks are always at the brush's full strength
     (Wedge keeps its built-in 35%).
-    Scrolling: swipe anywhere; the empty strip right of the controls is there for it. A
+    Scrolling: swipe anywhere; Advanced settings has an empty strip on the right for
+    it. A thin scroll bar shows only while scrolling. A
     swipe that starts on a slider scrolls; sliders only move when dragged
     sideways or tapped (see menuGestures).
     Brush and Brush size are remembered by the browser.
 
-  SPEED-UPS (v2026-12-19_1330), for slower laptops; the look is unchanged:
+  SPEED-UPS (v2026-12-19_1356), for slower laptops; the look is unchanged:
     - The view (painting + wet paint) is rebuilt only around the wet paint,
       not copied whole every frame (full copy only after drift, bleed, clear
       or resize). Solid / Wedge strokes draw only the area they've covered.
@@ -39,7 +40,7 @@
     - Advanced settings > Frame rate: 60 or 30 fps (remembered).
     The biggest saving on a slow computer is still Sharpness 1.5× or 1×.
 
-  ADVANCED SETTINGS (v2026-12-19_1330): at the bottom of the menu, a
+  ADVANCED SETTINGS (v2026-12-19_1356): at the bottom of the menu, a
     closed-by-default "Advanced settings" dropdown holds all the tuning
     controls again: Freeze color (works without the sensor too, for testing:
     then it only shows the lock), Color
@@ -51,7 +52,7 @@
     sliders back to the defaults hardcoded in this file. Settings saved by the
     old tuning sketch (wc-sketch-settings-v2) are still ignored.
 
-  DISPLAY VERSION (v2026-12-19_1330) for showing to people.
+  DISPLAY VERSION (v2026-12-19_1356) for showing to people.
     Made from watercolor-sketch_2026-12-07_2359. The defaults hardcoded in
     this file are the look shown to people.
     On screen: the menu (left) and a Clear canvas button (top right). After
@@ -60,10 +61,10 @@
     A big white lock sits over the color rectangle when the color is frozen.
 
   Wet-on-wet watercolor painter (p5.js), laptop + touchscreen version
-  Version: 2026-12-19_1330
+  Version: 2026-12-19_1356
   Open in Chrome or Edge. Loads p5 from the internet (CDN) each time.
   Wet-on-wet watercolor painter (p5.js)
-  Version: 2026-12-19_1330
+  Version: 2026-12-19_1356
 
   Shapes follow Tyler Hobbs' watercolor method:
     base polygon -> recursive midpoint deformation (Gaussian, per-edge variance)
@@ -74,7 +75,7 @@
   Active blots emit layers in the same frames, so overlapping colors interleave
   the way Hobbs describes for color mixing.
 
-  Water surface (v2026-12-19_1330):
+  Water surface (v2026-12-19_1356):
     Undulation is display-only: the paint is shown through a moving
     sine-wave surface (WebGL shader), so it wobbles but stays put.
     Marbling drift actually moves the paint along a slow swirling,
@@ -85,7 +86,7 @@
   Color pickup now strips out the white paper showing through thin paint
   before mixing, so dragging through your own strokes no longer goes gray.
 
-  Color sensor (v2026-12-19_1330):
+  Color sensor (v2026-12-19_1356):
     The paint color comes from an AS7341 on a QT Py ESP32-S3 running
     as7341_rgb.ino, plugged into this computer and read with Web Serial
     (Chrome or Edge). The board sends "RGB r g b" lines already fully
@@ -96,14 +97,14 @@
     Only one program can hold the port: close the color viewer, Arduino
     Serial Monitor, and any other tab using it, and disconnect to upload.
 
-  Freeze (v2026-12-19_1330): a button on the board's A0 (or Freeze color in the panel)
+  Freeze (v2026-12-19_1356): a button on the board's A0 (or Freeze color in the panel)
     holds the current color; a lock shows on the color rectangle.
 
-  Touch tool (v2026-12-19_1330): pads of a multi-pad object (3, in a triangle) that land
+  Touch tool (v2026-12-19_1356): pads of a multi-pad object (3, in a triangle) that land
     close together within a short window act as one brush, painting at their
     middle. Settings under Touch tool; Pads per tool = 1 for finger painting.
 
-  Sensor controls (v2026-12-19_1330), carried over from color_viewer_as7341:
+  Sensor controls (v2026-12-19_1356), carried over from color_viewer_as7341:
     White balance / Clear white and the Board settings sliders send commands
     to the board (w, c, E, L, G, A, X, S, T, P). They last until the board
     restarts; "Copy settings for sketch" prints lines to hardcode in the .ino.
@@ -112,14 +113,14 @@
     becomes paint. They are saved with the other sliders.
     The viewer's W / C keys are not carried over: C already clears the canvas.
 
-  True color (v2026-12-19_1330): layers no longer get fainter toward the
+  True color (v2026-12-19_1356): layers no longer get fainter toward the
   edge; a share of edge layers is skipped instead. Very faint layers were
   rounding the paint darker than the chosen color as it built up.
 
-  Exact color (v2026-12-19_1330): layers build each blot's shape in its own
+  Exact color (v2026-12-19_1356): layers build each blot's shape in its own
   mask; the exact color is applied once, so rounding can't shift the hue.
 
-  Bleed (v2026-12-19_1330): once a blot settles, its paint keeps seeping
+  Bleed (v2026-12-19_1356): once a blot settles, its paint keeps seeping
   outward for Bleed time seconds into a lighter halo up to Bleed distance
   px wide, so neighboring colors slowly run into each other. A "wet" map
   records where fresh paint is; it dries out linearly, and only wet paint
@@ -127,7 +128,7 @@
   can bleed into it. The strokes themselves keep their color: the bleed only
   ever adds pigment.
 
-  Stroke width (v2026-12-19_1330): a stroke starts thin and widens the longer it's
+  Stroke width (v2026-12-19_1356): a stroke starts thin and widens the longer it's
   pressed. It starts at Stroke start width × Blot size and reaches the full
   Blot size after Width ramp time. Start width 1 (or ramp 0) = even strokes.
 
@@ -135,7 +136,7 @@
 -->
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <style>
-/* Wet-on-wet watercolor — Version: 2026-12-19_1330 */
+/* Wet-on-wet watercolor — Version: 2026-12-19_1356 */
   :root { --panel-w: 340px; }   /* menu width */
   html, body { margin: 0; padding: 0; overflow: hidden; background: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -151,8 +152,13 @@
   main { position: fixed; top: 0; left: var(--panel-w); }
   #panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--panel-w); z-index: 10;
     background: #fbfaf7; border-right: 1px solid #0002;
-    padding: 20px 56px 24px 20px;   /* wide right side: an empty strip to scroll with a finger */
-    box-sizing: border-box; overflow-y: auto; touch-action: pan-y; }
+    padding: 20px 20px 24px; box-sizing: border-box; overflow-y: auto; touch-action: pan-y;
+    scrollbar-width: none; }   /* the browser's bar can be always-on and take up width; see #scrollMark */
+  #panel::-webkit-scrollbar { display: none; }
+  /* thin scroll bar at the menu's edge, shown only while the menu is scrolling */
+  #scrollMark { position: fixed; top: 0; left: calc(var(--panel-w) - 10px); width: 6px; z-index: 11;
+    border-radius: 3px; background: #0000007a; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  #scrollMark.on { opacity: 1; transition-duration: .1s; }
 
   h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #777;
     margin: 22px 0 10px; font-weight: 600; }
@@ -226,7 +232,9 @@
   #firstScreen > h2 { margin-top: 0; }
   #firstScreen > #colorRect { flex: 1 0 120px; }
   /* Advanced settings dropdown: a header row with a chevron that opens the rest */
-  #advanced { margin-top: 22px; border-top: 1px solid #0001; padding-top: 6px; }
+  /* extra space on the right: an empty strip to scroll with a finger, clear of the sliders */
+  #advanced { margin-top: 22px; border-top: 1px solid #0001; padding: 6px 36px 0 0; }
+  #advanced > summary { margin-right: -36px; }
   #advanced > summary { list-style: none; cursor: pointer; display: flex; align-items: center;
     justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 600; color: #333; }
   #advanced > summary::-webkit-details-marker { display: none; }
@@ -240,6 +248,7 @@
 <body>
 <button id="clearFloat">Clear canvas</button>
 
+<div id="scrollMark"></div>
 <div id="panel">
   <!-- fills the visible height of the menu; everything after it is a scroll away -->
   <div id="firstScreen" class="keep">
@@ -350,7 +359,7 @@
       <button class="b" id="fps30">30 fps</button>
     </div>
   </details>
-  <div class="ver keep">v2026-12-19_1330</div>
+  <div class="ver keep">v2026-12-19_1356</div>
 </div>
 
 <script>
@@ -1675,7 +1684,6 @@ function menuGestures() {
     if (g && g.id !== e.pointerId) return;   // a second finger
     g = null;
     if (e.button !== 0 || e.target.closest('textarea')) return;
-    if (e.clientX >= panel.getBoundingClientRect().left + panel.clientLeft + panel.clientWidth) return;   // the scroll bar
     const sl = e.target.closest('.sl'), input = sl && sl.firstChild;
     g = { id: e.pointerId, x: e.clientX, y: e.clientY, top: panel.scrollTop, mode: '',
           input, v0: input && +input.value,
@@ -1719,7 +1727,18 @@ function menuGestures() {
     if (eatClick) { e.preventDefault(); e.stopPropagation(); eatClick = false; }
   }, true);
 
-  panel.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+  // scrolling also shows the thin scroll bar, which fades out when it stops
+  const mark = $('scrollMark');
+  let hide = 0;
+  panel.addEventListener('scroll', () => {
+    lastScroll = performance.now();
+    const view = panel.clientHeight, all = panel.scrollHeight, h = Math.max(40, view * view / all);
+    mark.style.height = h + 'px';
+    mark.style.transform = `translateY(${panel.scrollTop / Math.max(1, all - view) * (view - h)}px)`;
+    mark.classList.add('on');
+    clearTimeout(hide);
+    hide = setTimeout(() => mark.classList.remove('on'), 700);
+  }, { passive: true });
 }
 
 function clearCanvas() {
